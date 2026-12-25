@@ -6,98 +6,206 @@
         
         <style>
             body {
-                max-width: 850px;
-                margin: auto;
+                max-width: 700px;
+                margin: 40px auto;
+                padding: 0 20px;
+                background-color: #faf7f2;
+                color: #222222;
+                font-family: Georgia, serif;
+                line-height: 1.6;
+            }
+
+            #progressBar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                height: 6px;
+                width: 0%;
+                background-color: #b83227;
             }
 
             h1 {
-                font-size: 42px;
-                line-height: 1.2;
+                font-size: 40px;
+                margin-bottom: 10px;
+                color: #b83227;
             }
 
             h2 {
-                margin-top: 55px;
+                font-size: 26px;
+                margin-top: 45px;
+                border-bottom: 2px solid #e6dfd5;
+                padding-bottom: 6px;
             }
 
-            p {
+            p{
                 font-size: 17px;
+                font-family: Arial, sans-serif;
+            }
+
+            li{
+                font-size: 17px;
+                font-family: Arial, sans-serif;
+                margin-bottom: 8px;
+            }
+
+            button {
+                background-color: #b83227;
+                color: white;
+                border: none;
+                padding: 12px 20px;
+                font-size: 16px;
+                border-radius: 6px;
+                cursor: pointer;
+                margin-top: 10px;
+                margin-right: 8px;
+            }
+
+            button:hover {
+                background-color: #8f241b;
             }
 
             .experiment {
-                border-radius: 18px;
-                padding: 25px;
-                margin: 35px 0;
-                box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+                background-color: white;
+                border: 1px solid #e0d8cc;
+                border-left: 5px solid #b83227;
+                border-radius: 8px;
+                padding: 20px 25px;
+                margin: 30px 0;
+            }
+
+            input[type="range"] {
+                width: 100%;
+                margin: 15px 0;
+                accent-color: #b83227;
+            }
+
+            .signal {
+                width: 100%;
+                height: 15px;
+                background-color: #eeeeee;
+                border-radius: 8px;
+                overflow: hidden;
+                margin: 10px 0;
+            }
+
+            #signalBar {
+                height: 100%;
+                width: 20%;
+                background-color: #d94e1f;
+            }
+
+            .flow-diagram {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
+                margin: 20px 0;
+            }
+
+            .node {
+                flex: 1;
+                border: 2px solid #cccccc;
+                background-color: #faf7f2;
+                border-radius: 8px;
+                padding: 12px;
+                text-align: center;
+                font-family: Arial, sans-serif;
+                font-size: 14px;
+            }
+
+            .node p {
+                margin: 6px 0 0;
+                font-size: 13px;
+                color: #555555;
+            }
+
+            .arrow {
+                font-size: 22px;
+                font-weight: bold;
+                color: #bbbbbb;
+            }
+
+            .node.active {
+                border-color: #b83227;
+                background-color: #fff3f1;
+            }
+
+            .arrow.active {
+                color: #b83227;
+            }
+
+            #scovilleValue {
+                font-weight: bold;
+                color: #b83227;
+            }
+
+            .footer {
+                margin-top: 50px;
+                padding-top: 15px;
+                border-top: 1px solid #e6dfd5;
+                color: #666666;
+                font-size: 15px;
             }
         </style>
     </head>
 
-
     <body>
+        <div id="progressBar"></div>
         <h1>Why spicy food feels hot?</h1>
-        <p>Have you ever wondered why  your tongue feels like it’s on fire after you eat spicy food?</p>
+        <p>Have you ever wondered why your tongue feels like it’s on fire after you eat spicy food?</p>
 
         <button onclick="continueReading()">
             Click to continue!
         </button>
 
         <h2 id="history">How was spice discovered?</h2>
-        <br>
-        <p>Nobody really knows why and how people started eating spices but it has existed throughout 
-            history dating for as far back as 23,000 years where mustard was found with human 
-            artefacts. However as all evidence is suggest you scientists couldn't name a reason and 
-            were unsure whether it was used for cooking medicine or even decoration</p>
-        <br>
-        <p>Some theories for humans adding spices to their food could have included ideas of spices 
-            helping to kill bacteria and statistically speaking spices were more common in warmer 
-            climates like South America Africa and Southeast Asia</p>
-        <br>
-        <p>Although we don't know how spices became part of our diets it's clear that they were an 
-            important part of human history for thousands of years.</p>
-        <br>
+        <p>Nobody really knows why and how people started eating spices, but it has existed throughout history dating as far back as 23,000 years, when mustard was found with human artefacts. However, scientists couldn't name a single reason and were unsure whether it was used for cooking, medicine, or even decoration.</p>
+        <p>Some theories for humans adding spices to their food include the idea that spices helped kill bacteria, and statistically speaking, spices were more common in warmer climates like South America, Africa, and Southeast Asia.</p>
+        <p>Although we don't know how spices became part of our diets, it's clear that they were an important part of human history for thousands of years.</p>
+
         <h2>So what are the different types of spices?</h2>
-        <br>
-        <p>Spices can be chilly and hot in your mouth or they can create warm sensations in your 
-            mouth or they can make your they can travel up to your sinuses making your nose and eyes 
-            react or they can make your mouth feel icy and cool. So there are loads of different 
-            spices however we're going to be looking at spices got make you feel like your mouth is 
-            on fire.</p>
-        <br>
+        <p>Spices can be chilly and hot in your mouth, create warm sensations, travel up to your sinuses making your nose and eyes react, or make your mouth feel icy and cool. There are loads of different spices, though we're going to focus on spices that make you feel like your mouth is on fire.</p>
         <p>Examples of spices:</p>
-        <br>
         <ul>
-            <li>Chilli Peppers: make your mouse feed feel like it's on fire</li>
-            <li>Black Peppers call on create a warming sensation in your mouth</li>
-            <li>Wasabi call on travel to Cyrus making your nose and eyes react</li>
+            <li>Chilli Peppers: make your mouth feel like it's on fire</li>
+            <li>Black Pepper: creates a warming sensation in your mouth</li>
+            <li>Wasabi: travels to your sinuses, making your nose and eyes react</li>
             <li>Horseradish: sharp sensation around your nose</li>
-            <li>Mustang Cortana strong sensation in your nose and sinuses</li>
+            <li>Mustard: creates a strong sensation in your nose and sinuses</li>
             <li>Mint: makes your mouth feel icy and cool</li>
         </ul>
-        <br>
+
         <h2>Why does spice feel hot?</h2>
-        <br>
-        <p>Spice isn't one of our five basic tastes it's a sensation detected by our nerves. Our 
-            body contains sensory neurons called polymodal nociceptors. These neurons are found 
-            throughout the body as well as our mouth and our nose and they react to harmful sensations 
-            including extreme heat.</p>
-        <br>
-        <p>Focusing on chilli Peppers they feel hot because of a chemical cold capsaicin. Capsaicin 
-            sends a signal to the neurons tricking our brains into thinking that we are experiences 
-            extreme temperatures.</p>
-        <br>
+        <p>Spice isn't one of our five basic tastes—it's a sensation detected by our nerves. Our body contains sensory neurons called polymodal nociceptors. These neurons are found throughout the body as well as in our mouth and nose, and they react to harmful sensations including extreme heat.</p>
+        <p>Focusing on chilli peppers, they feel hot because of a chemical called capsaicin. Capsaicin sends a signal to the neurons, tricking our brains into thinking that we are experiencing extreme temperatures.</p>
+
         <div class="experiment">
+            <h3> Experiment: How does capsaicin affect your nerves?</h3>
+            <p>Scroll down the page or move the slider to see capsaicin stimulation increase from receptors to the brain.</p>
 
-            <h3>🌶️ Experiment: How does capsaicin affect your nerves?</h3>
-
-            <p>
-                Move the slider to explore how increasing capsaicin
-                stimulation changes the nerve signal.</p>
-
-            <label for="capsaicin">
-                Capsaicin stimulation:
-            </label>
-
+            <label for="capsaicin">Capsaicin stimulation:</label>
             <input type="range" id="capsaicin" min="0" max="100" value="20">
+
+            <div class="flow-diagram">
+                <div class="node active" id="node-receptors">
+                    <strong>1. Receptors</strong>
+                    <p id="recStatus">1 of 3 active</p>
+                </div>
+
+                <div class="arrow active" id="arrow-1">→</div>
+
+                <div class="node" id="node-signal">
+                    <strong>2. Nerve Signal</strong>
+                    <p id="sigStatus">Weak pulse</p>
+                </div>
+
+                <div class="arrow" id="arrow-2">→</div>
+
+                <div class="node" id="node-brain">
+                    <strong>3. Brain</strong>
+                    <p id="brainStatus">Mild warmth</p>
+                </div>
+            </div>
 
             <p id="heatLevel">Low stimulation</p>
 
@@ -105,88 +213,104 @@
                 <div id="signalBar"></div>
             </div>
 
-            <p id="explanation">
-                Your heat-sensitive receptors are receiving a
-                relatively weak signal.</p>
-
-            <div class="pepper">🌶️</div>
-
+            <p id="explanation">Your heat-sensitive receptors are receiving a relatively weak signal.</p>
         </div>
-        <p>As a reaction from the neuron signal our body react may react in different ways:</p>
-        <br>
+
+        <p>As a reaction from the neuron signal, our body may react in different ways:</p>
         <ul>
             <li>Sweating</li>
             <li>An increase in heart rate</li>
             <li>A burning sensation in the mouth</li>
-            <li>Other reactions associated with flight or flight response 
-                (this means our adrenal glands are targeted)</li>
+            <li>Other reactions associated with the fight-or-flight response (this means our adrenal glands are targeted)</li>
         </ul>
-        <br>
-        <p>Different spices contain different chemical for example mint contains menthol which 
-            activates the sensory receptors and signal our brains do you think that we are 
-            experiencing a cooling sensation.</p>
-        <br>
-        <p>Different spices that we associate as hot contain different chemicals. For example 
-            the spiciness we feel in our mouths are affected by capsaicin and piperine mainly because 
-            their molecules are larger and heavier. The other spices that feel hot in our sinuses like 
-            wasabi, mustard and horseradish contains smaller molecules are called isothiocyanates which 
-            can travel more easily.</p>
-        <br>
-        <h2>How do we measure spiciness?</h2>
-        <br>
-        <p>Scientists use something called the Scoville scale which matches the heat intensities of chilli 
-            Peppers. The scale was created to measure how much a chilli Chili's capsaicin content Needs 
-            to be diluted before human can no longer detect its heat. The higher the Scoville heat unit 
-            (SHU) the hotter the chilli. </p>
-        <br>
-        <p>However this testing may not be reliable as the tests requires humans to eat the spice and 
-            record how much milk was required to no longer feel the heat. This is not a fair test as 
-            not everyone have the same spice tolerance and so the testing has become specialised by using 
-            a method called High Performance Liquid Chromatography (HPLC), which measures it more accurately.</p>
+
+        <p>Different spices contain different chemicals. For example, mint contains menthol, which activates the sensory receptors that signal our brains to think we are experiencing a cooling sensation.</p>
+        <p>Different spices that we associate as hot contain different chemicals too. The spiciness we feel in our mouths is affected by capsaicin and piperine mainly because their molecules are larger and heavier. The other spices that feel hot in our sinuses—like wasabi, mustard, and horseradish—contain smaller molecules called isothiocyanates, which can travel more easily.</p>
+
         <div class="experiment">
+            <h3>Compare: Chilli vs. Wasabi</h3>
+            <p>Click a spice to see how its molecules travel:</p>
 
-            <h3>🔥 Explore the Scoville scale</h3>
+            <button onclick="showSpice('chilli')">Chilli (Capsaicin)</button>
+            <button onclick="showSpice('wasabi')">Wasabi (Isothiocyanates)</button>
 
-            <p>
-                Select a chilli to discover its approximate
-                Scoville Heat Units (SHU).</p>
+            <h4 id="compareTitle">Pick a spice above</h4>
+            <p id="compareWhere"></p>
+            <p id="compareWhy"></p>
+        </div>
 
-            <input type="range" id="scoville"min="0" max="4" step="1" value="0">
+        <h2>How do we measure spiciness?</h2>
+        <p>Scientists use something called the Scoville scale, which matches the heat intensities of chilli peppers. The scale was created to measure how much a chilli's capsaicin content needs to be diluted before humans can no longer detect its heat. The higher the Scoville Heat Unit (SHU), the hotter the chilli.</p>
+        <p>However, this testing may not be reliable as the test requires humans to eat the spice and record how much sugar water was required to no longer feel the heat. This is not a fair test as not everyone has the same spice tolerance, so testing has become specialised by using a method called High Performance Liquid Chromatography (HPLC), which measures it more accurately.</p>
+
+        <div class="experiment">
+            <h3>Explore the Scoville scale</h3>
+            <p>Select a chilli to discover its approximate Scoville Heat Units (SHU).</p>
+
+            <input type="range" id="scoville" min="0" max="4" step="1" value="0">
 
             <h3 id="pepperName">Bell Pepper</h3>
-
             <p id="scovilleValue">0 SHU</p>
-
-            <p id="pepperDescription">
-                Bell peppers contain no capsaicin.</p>
-
+            <p id="pepperDescription">Bell peppers contain no capsaicin.</p>
         </div>
-        <br>
-        <h2>Why might some people have a more sensitive taste bud?</h2>
-        <br>
-        <p>It could be partially genetics. Our enjoyment of spicy food may be influenced by genes, which 
-            means some people may enjoy the burning sensations more naturally than others. </p>
-        <br>
-        <p>However an interesting discovery was made, linking people who enjoy spicy food don’t experience 
-            any less pain then people who don’t, the difference being that the people seem to enjoy the 
-            pain more! </p>
-        <br>
-        <p>Another explanation is that some people enjoy the adrenaline rush that comes from eating spicy 
-            food, a similar experience to riding rollercoasters. Therefore people might enjoy the sensation.</p>
-        <br>
-        <p>Made by Prajna Anupam</p>
+
+        <h2>Why might some people have more sensitive taste buds?</h2>
+        <p>It could be partially genetics. Our enjoyment of spicy food may be influenced by genes, which means some people may enjoy the burning sensations more naturally than others.</p>
+        <p>However, an interesting discovery was made showing that people who enjoy spicy food don’t experience any less pain than people who don’t—the difference is that they seem to enjoy the sensation more!</p>
+        <p>Another explanation is that some people enjoy the adrenaline rush that comes from eating spicy food, a similar experience to riding rollercoasters. Therefore, people might enjoy the sensation.</p>
+
+
+        <div class="experiment">
+            <h3>Mini Quiz: Heat or Cool?</h3>
+
+            <p><strong>1. Chilli Peppers:</strong></p>
+            <button onclick="checkQuiz(1, 'heat')">Heat sensation</button>
+            <button onclick="checkQuiz(1, 'cool')">Cooling sensation</button>
+            <p id="q1"></p>
+
+            <p><strong>2. Mint:</strong></p>
+            <button onclick="checkQuiz(2, 'heat')">Heat sensation</button>
+            <button onclick="checkQuiz(2, 'cool')">Cooling sensation</button>
+            <p id="q2"></p>
+
+            <p><strong>3. Wasabi:</strong></p>
+            <button onclick="checkQuiz(3, 'heat')">Heat sensation</button>
+            <button onclick="checkQuiz(3, 'cool')">Cooling sensation</button>
+            <p id="q3"></p>
+        </div>
+
+        <p class="footer">Made by Prajna Anupam</p>
 
         <script>
-            // CAPSICAIN EXPERIMENT
-
             const slider = document.getElementById("capsaicin");
 
-            slider.addEventListener("input", function() {
+            function updateCapsaicin(amount) {
+                amount = Math.max(0, Math.min(100, Math.round(amount)));
+                slider.value = amount;
 
-                let amount = slider.value;
+                document.getElementById("signalBar").style.width = amount + "%";
 
-                document.getElementById("signalBar").style.width =
-                    amount + "%";
+                let activeCount = (amount >= 80) ? 3 : (amount >= 50) ? 2 : (amount >= 20) ? 1 : 0;
+
+                document.getElementById("recStatus").innerText = activeCount + " of 3 active";
+                document.getElementById("node-receptors").classList.toggle("active", activeCount >= 1);
+                document.getElementById("arrow-1").classList.toggle("active", activeCount >= 1);
+
+                document.getElementById("node-signal").classList.toggle("active", activeCount >= 2);
+                document.getElementById("arrow-2").classList.toggle("active", activeCount >= 2);
+
+                document.getElementById("node-brain").classList.toggle("active", activeCount >= 3);
+
+                if (amount < 30) {
+                    document.getElementById("sigStatus").innerText = "Weak pulse";
+                    document.getElementById("brainStatus").innerText = "Mild warmth";
+                } else if (amount < 70) {
+                    document.getElementById("sigStatus").innerText = "Stronger pulse";
+                    document.getElementById("brainStatus").innerText = "Noticeable heat";
+                } else {
+                    document.getElementById("sigStatus").innerText = "Rapid firing";
+                    document.getElementById("brainStatus").innerText = "Strong burn";
+                }
 
                 let level = document.getElementById("heatLevel");
                 let explanation = document.getElementById("explanation");
@@ -195,25 +319,50 @@
                     level.innerText = "Low stimulation";
                     explanation.innerText =
                         "Your heat-sensitive receptors are receiving a relatively weak signal.";
-                }
-
-                else if (amount < 70) {
+                } else if (amount < 70) {
                     level.innerText = "Medium stimulation";
                     explanation.innerText =
                         "More receptors are being activated, increasing the heat sensation.";
-                }
-
-                else {
+                } else {
                     level.innerText = "High stimulation";
                     explanation.innerText =
                         "Strong receptor stimulation creates a more intense burning sensation.";
                 }
+            }
 
+            // PROGRESS INDICATOR + SCROLL STIMULATION
+            window.addEventListener("scroll", function() {
+                let scrollTop = document.documentElement.scrollTop;
+                let scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                let percent = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+
+                document.getElementById("progressBar").style.width = percent + "%";
+                updateCapsaicin(percent);
             });
 
+            // SLIDER INPUT
+            slider.addEventListener("input", function() {
+                updateCapsaicin(Number(slider.value));
+            });
+
+            // WASABI VS CHILLI EXPERIMENT
+            function showSpice(type) {
+                let title = document.getElementById("compareTitle");
+                let where = document.getElementById("compareWhere");
+                let why = document.getElementById("compareWhy");
+
+                if (type === "chilli") {
+                    title.innerText = "Chilli Pepper (Capsaicin)";
+                    where.innerText = "Where you feel it: Mostly in your mouth and tongue.";
+                    why.innerText = "Why: Capsaicin molecules are larger and heavier, so they stay on your tongue longer.";
+                } else {
+                    title.innerText = "Wasabi (Isothiocyanates)";
+                    where.innerText = "Where you feel it: Mostly in your nose and sinuses.";
+                    why.innerText = "Why: Isothiocyanate molecules are smaller and lighter, so they float easily up into your nose.";
+                }
+            }
 
             // SCOVILLE SCALE EXPLORER
-
             const peppers = [
                 {
                     name: "Bell Pepper",
@@ -245,32 +394,42 @@
             const scoville = document.getElementById("scoville");
 
             scoville.addEventListener("input", function() {
-
                 let pepper = peppers[scoville.value];
 
-                document.getElementById("pepperName").innerText =
-                    pepper.name;
-
-                document.getElementById("scovilleValue").innerText =
-                    pepper.shu;
-
-                document.getElementById("pepperDescription").innerText =
-                    pepper.description;
-
+                document.getElementById("pepperName").innerText = pepper.name;
+                document.getElementById("scovilleValue").innerText = pepper.shu;
+                document.getElementById("pepperDescription").innerText = pepper.description;
             });
 
+            // MINI QUIZ
+            function checkQuiz(question, answer) {
+                let feedback = document.getElementById("q" + question);
+
+                if (question === 1) {
+                    feedback.innerText = (answer === "heat")
+                        ? "Correct! Capsaicin tricks heat receptors in your mouth."
+                        : "Not quite! Chilli activates heat receptors, not cooling ones.";
+                }
+
+                if (question === 2) {
+                    feedback.innerText = (answer === "cool")
+                        ? "Correct! Mint contains menthol, which activates cooling receptors."
+                        : "Not quite! Mint tricks your brain into feeling cold.";
+                }
+
+                if (question === 3) {
+                    feedback.innerText = (answer === "heat")
+                        ? "Correct! Wasabi triggers a sharp, burning sensation in your nose and sinuses."
+                        : "Not quite! Even though it clears your nose, it triggers a sharp heat/irritation response.";
+                }
+            }
 
             // SCROLL BUTTON
-
             function continueReading() {
                 document.getElementById("history").scrollIntoView({
                     behavior: "smooth"
                 });
             }
-
-
-
         </script>
     </body>
-
 </html>
