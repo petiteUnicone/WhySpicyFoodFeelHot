@@ -3,12 +3,45 @@
 <html>
     <head>
         <title>Why spicy food are hot?</title>
+        
+        <style>
+            body {
+                max-width: 850px;
+                margin: auto;
+            }
+
+            h1 {
+                font-size: 42px;
+                line-height: 1.2;
+            }
+
+            h2 {
+                margin-top: 55px;
+            }
+
+            p {
+                font-size: 17px;
+            }
+
+            .experiment {
+                border-radius: 18px;
+                padding: 25px;
+                margin: 35px 0;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            }
+        </style>
     </head>
+
+
     <body>
         <h1>Why spicy food feels hot?</h1>
         <p>Have you ever wondered why  your tongue feels like it’s on fire after you eat spicy food?</p>
-        <button>Click to continue!</button>
-        <h2>How was spice discovered?</h2>
+
+        <button onclick="continueReading()">
+            Click to continue!
+        </button>
+
+        <h2 id="history">How was spice discovered?</h2>
         <br>
         <p>Nobody really knows why and how people started eating spices but it has existed throughout 
             history dating for as far back as 23,000 years where mustard was found with human 
@@ -52,6 +85,33 @@
             sends a signal to the neurons tricking our brains into thinking that we are experiences 
             extreme temperatures.</p>
         <br>
+        <div class="experiment">
+
+            <h3>🌶️ Experiment: How does capsaicin affect your nerves?</h3>
+
+            <p>
+                Move the slider to explore how increasing capsaicin
+                stimulation changes the nerve signal.</p>
+
+            <label for="capsaicin">
+                Capsaicin stimulation:
+            </label>
+
+            <input type="range" id="capsaicin" min="0" max="100" value="20">
+
+            <p id="heatLevel">Low stimulation</p>
+
+            <div class="signal">
+                <div id="signalBar"></div>
+            </div>
+
+            <p id="explanation">
+                Your heat-sensitive receptors are receiving a
+                relatively weak signal.</p>
+
+            <div class="pepper">🌶️</div>
+
+        </div>
         <p>As a reaction from the neuron signal our body react may react in different ways:</p>
         <br>
         <ul>
@@ -83,6 +143,24 @@
             record how much milk was required to no longer feel the heat. This is not a fair test as 
             not everyone have the same spice tolerance and so the testing has become specialised by using 
             a method called High Performance Liquid Chromatography (HPLC), which measures it more accurately.</p>
+        <div class="experiment">
+
+            <h3>🔥 Explore the Scoville scale</h3>
+
+            <p>
+                Select a chilli to discover its approximate
+                Scoville Heat Units (SHU).</p>
+
+            <input type="range" id="scoville"min="0" max="4" step="1" value="0">
+
+            <h3 id="pepperName">Bell Pepper</h3>
+
+            <p id="scovilleValue">0 SHU</p>
+
+            <p id="pepperDescription">
+                Bell peppers contain no capsaicin.</p>
+
+        </div>
         <br>
         <h2>Why might some people have a more sensitive taste bud?</h2>
         <br>
@@ -97,6 +175,102 @@
             food, a similar experience to riding rollercoasters. Therefore people might enjoy the sensation.</p>
         <br>
         <p>Made by Prajna Anupam</p>
+
+        <script>
+            // CAPSICAIN EXPERIMENT
+
+            const slider = document.getElementById("capsaicin");
+
+            slider.addEventListener("input", function() {
+
+                let amount = slider.value;
+
+                document.getElementById("signalBar").style.width =
+                    amount + "%";
+
+                let level = document.getElementById("heatLevel");
+                let explanation = document.getElementById("explanation");
+
+                if (amount < 30) {
+                    level.innerText = "Low stimulation";
+                    explanation.innerText =
+                        "Your heat-sensitive receptors are receiving a relatively weak signal.";
+                }
+
+                else if (amount < 70) {
+                    level.innerText = "Medium stimulation";
+                    explanation.innerText =
+                        "More receptors are being activated, increasing the heat sensation.";
+                }
+
+                else {
+                    level.innerText = "High stimulation";
+                    explanation.innerText =
+                        "Strong receptor stimulation creates a more intense burning sensation.";
+                }
+
+            });
+
+
+            // SCOVILLE SCALE EXPLORER
+
+            const peppers = [
+                {
+                    name: "Bell Pepper",
+                    shu: "0 SHU",
+                    description: "Bell peppers contain no capsaicin."
+                },
+                {
+                    name: "Jalapeño",
+                    shu: "2,500–8,000 SHU",
+                    description: "A relatively mild chilli pepper."
+                },
+                {
+                    name: "Serrano",
+                    shu: "10,000–23,000 SHU",
+                    description: "Hotter than a jalapeño."
+                },
+                {
+                    name: "Habanero",
+                    shu: "100,000–350,000 SHU",
+                    description: "A considerably hotter chilli."
+                },
+                {
+                    name: "Carolina Reaper",
+                    shu: "Approximately 1,400,000–2,200,000 SHU",
+                    description: "An extremely hot chilli pepper."
+                }
+            ];
+
+            const scoville = document.getElementById("scoville");
+
+            scoville.addEventListener("input", function() {
+
+                let pepper = peppers[scoville.value];
+
+                document.getElementById("pepperName").innerText =
+                    pepper.name;
+
+                document.getElementById("scovilleValue").innerText =
+                    pepper.shu;
+
+                document.getElementById("pepperDescription").innerText =
+                    pepper.description;
+
+            });
+
+
+            // SCROLL BUTTON
+
+            function continueReading() {
+                document.getElementById("history").scrollIntoView({
+                    behavior: "smooth"
+                });
+            }
+
+
+
+        </script>
     </body>
 
 </html>
